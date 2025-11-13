@@ -1,0 +1,20 @@
+<%- include('../partials/main') %>
+<div class="container py-5">
+  <div class="card shadow p-4">
+    <h1 class="mb-3"><%= post.title %></h1>
+    <p class="text-muted mb-2">Author: <%= post.author ?? "Anonymous" %></p>
+    <p class="text-muted mb-2">
+      Created At: <%= post.created_at.toLocaleString() %>
+    </p>
+    <% if (post.photo) { %>
+    <img
+      src="/uploads/<%= post.photo %>"
+      alt="Post Image"
+      class="mb-3"
+      style="width: 400px; height: auto"
+    />
+    <% } %>
+    <div class="mt-3" style="min-height: 200px"><%- post.content %></div>
+    <a href="/posts" class="btn btn-secondary mt-4">Back to Posts</a>
+  </div>
+</div>

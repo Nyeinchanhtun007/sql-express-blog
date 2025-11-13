@@ -1,0 +1,70 @@
+<%- include('../partials/main') %>
+<div class="p-5">
+  <h1 class="text-center my-2">All Posts</h1>
+  <div class="d-flex justify-content-between mb-3">
+    <a href="/posts/create" class="btn btn-primary">Create New Post</a>
+    <form action="/posts/search" method="GET" class="d-flex">
+      <input type="text" name="q" class="form-control me-2" placeholder="Search posts..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+      <button type="submit" class="btn btn-outline-success">Search</button>
+    </form>
+  </div>
+  
+  <!-- Show search info if it's a search -->
+  <% if (typeof q !== 'undefined' && q) { %>
+  <div class="alert alert-info">
+    <strong>Search Results for:</strong> "<%= q %>"
+    <a href="/posts" class="btn btn-sm btn-secondary ms-2">Clear Search</a>
+  </div>
+  <% } %>
+  
+  <div class="w-75 m-auto m-5">
+    <% if (posts.length === 0) { %>
+    <p class="text-center p-3 text-danger">No posts found</p>
+    <% } else { %>
+    <div>
+      <% posts.forEach(post => { %>
+      <div class="card mb-3 p-3 shadow">
+        <img src="/uploads/<%= post.photo %>" alt="Post Image" width="300" />
+        <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+        <div><%- post.content %></div>
+
+        <p>Created By: <%= post.author ?? "Anonymous" %></p>
+        <p>Created At: <%= post.created_at.toLocaleString() %></p>
+        <div class="d-flex gap-2">
+          <a href="/posts/edit/<%= post.id %>" class="btn btn-primary">Edit</a>
+          <form
+            action="/posts/delete/<%= post.id %>"
+            method="post"
+            style="display: inline"
+          >
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+      <% } ) %>
+    </div>
+    <% } %>
+  </div>
+  
+  <% if (totalPages && totalPages > 1) { %>
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-center">
+      <% for (let i = 1; i <= totalPages; i++) { %>
+      <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+        <% if (typeof q !== 'undefined' && q) { %>
+          <!-- Search pagination -->
+          <a class="page-link" href="<%= baseUrl %>&page=<%= i %>">
+            <%= i %>
+          </a>
+        <% } else { %>
+          <!-- Regular pagination -->
+          <a class="page-link" href="<%= baseUrl %>?page=<%= i %>">
+            <%= i %>
+          </a>
+        <% } %>
+      </li>
+      <% } %>
+    </ul>
+  </nav>
+  <% } %>
+</div>
